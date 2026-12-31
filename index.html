@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MotoZone Showroom - Xe Máy Thể Thao & Tay Ga Chính Hãng</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <style>
+        :root {
+            --moto-dark: #0f172a;
+            --moto-red: #dc2626;
+            --moto-accent: #f97316;
+        }
+        body {
+            background-color: #f1f5f9;
+            color: #1e293b;
+        }
+        /* 1. Header */
+        .site-header {
+            min-height: 190px;
+            background: linear-gradient(95deg, rgba(15, 23, 42, 0.92) 0%, rgba(220, 38, 38, 0.78) 100%),
+                        url("images (1).jpg") center/cover no-repeat;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 24px 32px;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .brand-logo {
+            width: 70px;
+            height: 70px;
+            border-radius: 14px;
+            background: #fff;
+            color: var(--moto-dark);
+            font-weight: 900;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+        /* 2. Menu */
+        .main-nav {
+            background-color: var(--moto-dark);
+            border-bottom: 3px solid var(--moto-red);
+        }
+        .main-nav .nav-link,
+        .main-nav .navbar-brand {
+            color: #f8fafc;
+        }
+        .main-nav .nav-link:hover {
+            color: #fca5a5;
+        }
+        /* 3. Carousel */
+        .fix-hinh {
+            height: 430px;
+            object-fit: cover;
+            background-color: #0f172a;
+        }
+        .carousel-overlay {
+            background: linear-gradient(transparent, rgba(15, 23, 42, 0.88));
+            left: 0;
+            right: 0;
+            bottom: 0;
+            padding: 36px 28px 22px;
+            text-align: left;
+        }
+        /* 4. Product Cards */
+        .section-title {
+            border-left: 5px solid var(--moto-red);
+            padding-left: 12px;
+            font-weight: 800;
+            color: var(--moto-dark);
+            text-transform: uppercase;
+        }
+        .lead-img {
+            height: 290px;
+            width: 100%;
+            object-fit: cover;
+            background-color: #fff;
+        }
+        .side-item img {
+            width: 96px;
+            height: 70px;
+            object-fit: cover;
+            border-radius: 6px;
+            flex-shrink: 0;
+            background-color: #f8fafc;
+        }
+        .moto-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            background: #fff;
+        }
+        .moto-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--moto-red);
+            box-shadow: 0 10px 22px rgba(220, 38, 38, 0.14);
+        }
+        .moto-card img {
+            height: 175px;
+            object-fit: contain;
+            background-color: #fff;
+            padding: 8px;
+        }
+        .price-tag {
+            color: var(--moto-red);
+            font-weight: 800;
+        }
+        /* 5. Footer */
+        .site-footer {
+            background-color: var(--moto-dark);
+            color: #cbd5e1;
+        }
+        .site-footer a {
+            color: #e2e8f0;
+            text-decoration: none;
+        }
+        .site-footer a:hover {
+            color: #fca5a5;
+        }
+    </style>
+</head>
+<body>
+    <div class="container px-0 bg-white shadow">
+        <!-- 1. HEADER -->
+        <header class="site-header">
+            <div class="d-flex align-items-center gap-3">
+                <div class="brand-logo">MZ</div>
+                <div>
+                    <h1 class="h2 fw-bold mb-1">MOTOZONE SHOWROOM</h1>
+                    <p class="mb-0 text-light opacity-75">Showroom xe máy thể thao, tay ga cao cấp & côn tay chính hãng</p>
+                </div>
+            </div>
+            <div class="text-md-end small">
+                <div class="fw-semibold">Hotline tư vấn: 1900 8899</div>
+                <div class="opacity-75">Mở cửa: 08:00 – 20:00 mỗi ngày • TP.HCM</div>
+            </div>
+        </header>
+
+        <!-- 2. MENU (6 mục, 3 mục có menu con) -->
+        <nav class="navbar navbar-expand-lg main-nav sticky-top">
+            <div class="container-fluid">
+                <a class="navbar-brand fw-bold" href="#">Trang chủ</a>
+                <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#motoMenu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="motoMenu">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#xe-the-thao" role="button" data-bs-toggle="dropdown">Xe thể thao</a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#xe-the-thao">Sportbike</a></li>
+                                <li><a class="dropdown-item" href="#xe-the-thao">Nakedbike</a></li>
+                                <li><a class="dropdown-item" href="#xe-the-thao">Underbone / Côn tay</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#xe-tay-ga" role="button" data-bs-toggle="dropdown">Xe tay ga</a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#xe-tay-ga">Tay ga đô thị</a></li>
+                                <li><a class="dropdown-item" href="#xe-tay-ga">Maxi-Scooter</a></li>
+                                <li><a class="dropdown-item" href="#xe-tay-ga">Tay ga tiết kiệm xăng</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#dich-vu" role="button" data-bs-toggle="dropdown">Dịch vụ</a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#dich-vu">Bảo dưỡng định kỳ</a></li>
+                                <li><a class="dropdown-item" href="#dich-vu">Phụ tùng chính hãng</a></li>
+                                <li><a class="dropdown-item" href="#dich-vu">Hỗ trợ trả góp 0%</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#lich-lai-thu">Lịch lái thử</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#testRideModal">Đặt lịch</a>
+                        </li>
+                    </ul>
+                    <form class="d-flex" role="search">
+                        <input class="form-control form-control-sm me-2" type="search" placeholder="Tìm dòng xe...">
+                        <button class="btn btn-danger btn-sm text-nowrap" type="submit">Tìm</button>
+                    </form>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Thông báo ưu đãi -->
+        <div class="d-flex align-items-center gap-3 px-3 py-2 bg-white border-bottom">
+            <span class="badge bg-danger">ƯU ĐÃI</span>
+            <div class="small text-secondary text-truncate">
+                Trả góp lãi suất 0% trong 12 tháng • Tặng ngay gói bảo dưỡng 3 lần & mũ bảo hiểm chính hãng khi đặt cọc trong tháng 12/2026.
+            </div>
+        </div>
+
+        <!-- 3. CAROUSEL -->
+        <div id="motoCarousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-inner">
+                <div class="carousel-item active" data-bs-interval="3000">
+                    <img src="images (1).jpg" class="d-block w-100 fix-hinh" alt="Sportbike nổi bật">
+                    <div class="carousel-overlay">
+                        <span class="badge bg-danger mb-2">MẪU MỚI 2026</span>
+                        <h2 class="h4 fw-bold text-white mb-1">Dòng Sportbike Đỉnh Cao — Thiết Kế Khí Động Học</h2>
+                        <p class="small text-light mb-0">Trải nghiệm cảm giác lái phấn khích ngay tại MotoZone Showroom.</p>
+                    </div>
+                </div>
+                <div class="carousel-item" data-bs-interval="3000">
+                    <img src="images (4).jpg" class="d-block w-100 fix-hinh" alt="Maxi-Scooter cao cấp">
+                    <div class="carousel-overlay">
+                        <span class="badge bg-warning text-dark mb-2">TAY GA CAO CẤP</span>
+                        <h2 class="h4 fw-bold text-white mb-1">Maxi-Scooter Đô Thị — Mạnh Mẽ & Tiện Nghi</h2>
+                        <p class="small text-light mb-0">Phanh ABS an toàn, cốp rộng rãi, phù hợp đi phố lẫn đi tour.</p>
+                    </div>
+                </div>
+                <div class="carousel-item" data-bs-interval="3000">
+                    <img src="images (11).jpg" class="d-block w-100 fix-hinh" alt="Phiên bản đường đua">
+                    <div class="carousel-overlay">
+                        <span class="badge bg-primary mb-2">SỰ KIỆN</span>
+                        <h2 class="h4 fw-bold text-white mb-1">Lái Thử Cuối Tuần — Nhận Quà Chính Hãng</h2>
+                        <p class="small text-light mb-0">Đăng ký trực tuyến để giữ suất trải nghiệm các dòng xe hot nhất.</p>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#motoCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon"></span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#motoCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon"></span>
+            </button>
+        </div>
+
+        <!-- 4. NỘI DUNG & 5 HÀNG CARD -->
+        <main class="p-4">
+            <!-- Hàng 1: Xe tiêu điểm & Bảng xe nổi bật -->
+            <h2 id="xe-the-thao" class="h5 section-title mb-3">Xe tiêu điểm tại Showroom (Hàng 1)</h2>
+            <div class="row g-4 mb-5">
+                <div class="col-lg-7">
+                    <article class="card h-100 border-0 shadow-sm overflow-hidden">
+                        <img src="images (1).jpg" class="lead-img" alt="Sportbike R-Series">
+                        <div class="card-body">
+                            <span class="badge bg-danger mb-2">BÁN CHẠY NHẤT</span>
+                            <h3 class="h5 fw-bold">Sportbike 155cc Phiên Bản Thể Thao 2026</h3>
+                            <p class="small text-secondary mb-2">Động cơ VVA mạnh mẽ, phuộc hành trình ngược USD, phanh đĩa đôi trước sau cùng cụm đèn LED sắc nét.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="h5 price-tag mb-0">78.900.000đ</span>
+                                <button class="btn btn-danger btn-sm px-3" data-bs-toggle="modal" data-bs-target="#testRideModal">Đặt lịch lái thử</button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                <div class="col-lg-5">
+                    <div class="d-flex flex-column gap-3">
+                        <div class="side-item d-flex gap-3 pb-3 border-bottom">
+                            <img src="images (2).jpg" alt="Underbone côn tay">
+                            <div>
+                                <div class="small text-danger fw-semibold">Côn tay • 48.500.000đ</div>
+                                <h4 class="h6 fw-bold mb-0">Underbone 150cc Đỏ Đen Thể Thao</h4>
+                            </div>
+                        </div>
+                        <div class="side-item d-flex gap-3 pb-3 border-bottom">
+                            <img src="images (5).jpg" alt="Classic Naked">
+                            <div>
+                                <div class="small text-danger fw-semibold">Cổ điển • 69.000.000đ</div>
+                                <h4 class="h6 fw-bold mb-0">Nakedbike Phong Cách Retro Cá Tính</h4>
+                            </div>
+                        </div>
+                        <div class="side-item d-flex gap-3 pb-3 border-bottom">
+                            <img src="images (6).jpg" alt="Maxi-Scooter Xám">
+                            <div>
+                                <div class="small text-danger fw-semibold">Tay ga • 92.000.000đ</div>
+                                <h4 class="h6 fw-bold mb-0">Maxi-Scooter Đen Nhám Cao Cấp</h4>
+                            </div>
+                        </div>
+                        <div class="side-item d-flex gap-3">
+                            <img src="images (8).jpg" alt="Xe địa hình">
+                            <div>
+                                <div class="small text-danger fw-semibold">Địa hình • 74.500.000đ</div>
+                                <h4 class="h6 fw-bold mb-0">Dirt Bike Chuyên Dụng Cho Phượt Thủ</h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hàng 2: Xe Tay Ga Đô Thị -->
+            <h2 id="xe-tay-ga" class="h5 section-title mb-3">Xe Tay Ga Đô Thị & Cao Cấp (Hàng 2)</h2>
+            <div class="row g-3 mb-4">
+                <div class="col-md-3">
+                    <article class="card h-100 moto-card">
+                        <img src="images (3).jpg" class="card-img-top" alt="Tay ga nhỏ gọn">
+                        <div class="card-body d-flex flex-column">
+                            <div class="small text-muted mb-1">Tay ga • Tiết kiệm xăng</div>
+                            <h4 class="h6 fw-bold">Scooter Đô Thị Trắng Đen</h4>
+                            <div class="price-tag mb-2">34.500.000đ</div>
+                            <button class="btn btn-outline-danger btn-sm mt-auto" data-bs-toggle="modal" data-bs-target="#testRideModal">Xem chi tiết</button>
+                        </div>
+                    </article>
+                </div>
+                <div class="col-md-3">
+                    <article class="card h-100 moto-card">
+                        <img src="images (4).jpg" class="card-img-top" alt="Maxi-Scooter 155">
+                        <div class="card-body d-flex flex-column">
+                            <div class="small text-muted mb-1">Maxi-Scooter • ABS</div>
+                            <h4 class="h6 fw-bold">Maxi-Scooter 155cc Đen</h4>
+                            <div class="price-tag mb-2">89.000.000đ</div>
+                            <button class="btn btn-outline-danger btn-sm mt-auto" data-bs-toggle="modal" data-bs-target="#testRideModal">Xem chi tiết</button>
+                        </div>
+                    </article>
+                </div>
+                <div class="col-md-3">
+                    <article class="card h-100 moto-card">
+                        <img src="images (7).jpg" class="card-img-top" alt="Tay ga thanh lịch">
+                        <div class="card-body d-flex flex-column">
+                            <div class="small text-muted mb-1">Tay ga • Thanh lịch</div>
+                            <h4 class="h6 fw-bold">Urban Scooter Nâu Đen</h4>
+                            <div class="price-tag mb-2">32.900.000đ</div>
+                            <button class="btn btn-outline-danger btn-sm mt-auto" data-bs-toggle="modal" data-bs-target="#testRideModal">Xem chi tiết</button>
+                        </div>
+                    </article>
+                </div>
+                <div class="col-md-3">
+                    <article class="card h-100 moto-card">
+                        <img src="images (9).jpg" class="card-img-top" alt="Maxi-Scooter Đen">
+                        <div class="card-body d-flex flex-column">
+                            <div class="small text-muted mb-1">Maxi-Scooter • Smartkey</div>
+                            <h4 class="h6 fw-bold">Touring Scooter Đen Nhám</h4>
+                            <div class="price-tag mb-2">95.000.000đ</div>
+                            <button class="btn btn-outline-danger btn-sm mt-auto" data-bs-toggle="modal" data-bs-target="#testRideModal">Xem chi tiết</button>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+            <!-- Hàng 3: Xe Thể Thao & Côn Tay -->
+            <h2 class="h5 section-title mb-3">Xe Thể Thao & Côn Tay Cá Tính (Hàng 3)</h2>
+            <div class="row g-3 mb-4">
+                <div class="col-md-3">
+                    <article class="card h-100 moto-card">
+                        <img src="images (10).jpg" class="card-img-top" alt="Tay ga thời trang">
+                        <div class="card-body d-flex flex-column">
+                            <div class="small text-muted mb-1">Tay ga • Phiên bản mới</div>
+                            <h4 class="h6 fw-bold">Scooter Thành Thị Xám Bạc</h4>
+                            <div class="price-tag mb-2">36.000.000đ</div>
+                            <button class="btn btn-outline-danger btn-sm mt-auto" data-bs-toggle="modal" data-bs-target="#testRideModal">Xem chi tiết</button>
+                        </div>
+                    </article>
+                </div>
+                <div class="col-md-3">
+                    <article class="card h-100 moto-card">
+                        <img src="images (11).jpg" class="card-img-top" alt="Sportbike xanh đen">
+                        <div class="card-body d-flex flex-column">
+                            <div class="small text-muted mb-1">Sportbike • Racing</div>
+                            <h4 class="h6 fw-bold">Sportbike Xanh Đen GP</h4>
+                            <div class="price-tag mb-2">82.000.000đ</div>
+                            <button class="btn btn-outline-danger btn-sm mt-auto" data-bs-toggle="modal" data-bs-target="#testRideModal">Xem chi tiết</button>
+                        </div>
+                    </article>
+                </div>
+                <div class="col-md-3">
+                    <article class="card h-100 moto-card">
+                        <img src="images (12).jpg" class="card-img-top" alt="Nakedbike đen">
+                        <div class="card-body d-flex flex-column">
+                            <div class="small text-muted mb-1">Nakedbike • Mạnh mẽ</div>
+                            <h4 class="h6 fw-bold">Streetfighter 155 Đen</h4>
+                            <div class="price-tag mb-2">71.500.000đ</div>
+                            <button class="btn btn-outline-danger btn-sm mt-auto" data-bs-toggle="modal" data-bs-target="#testRideModal">Xem chi tiết</button>
+                        </div>
+                    </article>
+                </div>
+                <div class="col-md-3">
+                    <article class="card h-100 moto-card">
+                        <img src="images.jpg" class="card-img-top" alt="Neo Retro">
+                        <div class="card-body d-flex flex-column">
+                            <div class="small text-muted mb-1">Neo-Retro • Classic</div>
+                            <h4 class="h6 fw-bold">Neo-Retro 155 Vàng Đồng</h4>
+                            <div class="price-tag mb-2">75.900.000đ</div>
+                            <button class="btn btn-outline-danger btn-sm mt-auto" data-bs-toggle="modal" data-bs-target="#testRideModal">Xem chi tiết</button>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+            <!-- Hàng 4: Phiên Bản Đặc Biệt -->
+            <h2 class="h5 section-title mb-3">Phiên Bản Đặc Biệt & Trả Góp 0% (Hàng 4)</h2>
+            <div class="row g-3 mb-4">
+                <div class="col-md-3">
+                    <article class="card h-100 moto-card">
+                        <img src="images (1).jpg" class="card-img-top" alt="Sportbike 2026">
+                        <div class="card-body d-flex flex-column">
+                            <h4 class="h6 fw-bold">Sportbike Limited Blue</h4>
+                            <p class="small text-secondary mb-2">Trả trước từ 20 triệu • Góp 0%.</p>
+                            <button class="btn btn-outline-danger btn-sm mt-auto" data-bs-toggle="modal" data-bs-target="#testRideModal">Nhận báo giá</button>
+                        </div>
+                    </article>
+                </div>
+                <div class="col-md-3">
+                    <article class="card h-100 moto-card">
+                        <img src="images (2).jpg" class="card-img-top" alt="Côn tay đỏ đen">
+                        <div class="card-body d-flex flex-column">
+                            <h4 class="h6 fw-bold">Côn Tay Red Edition</h4>
+                            <p class="small text-secondary mb-2">Trả trước từ 12 triệu • Duyệt nhanh.</p>
+                            <button class="btn btn-outline-danger btn-sm mt-auto" data-bs-toggle="modal" data-bs-target="#testRideModal">Nhận báo giá</button>
+                        </div>
+                    </article>
+                </div>
+                <div class="col-md-3">
+                    <article class="card h-100 moto-card">
+                        <img src="images (5).jpg" class="card-img-top" alt="Retro Silver">
+                        <div class="card-body d-flex flex-column">
+                            <h4 class="h6 fw-bold">Retro Classic Silver</h4>
+                            <p class="small text-secondary mb-2">Tặng kèm baga sau & bảo hiểm xe.</p>
+                            <button class="btn btn-outline-danger btn-sm mt-auto" data-bs-toggle="modal" data-bs-target="#testRideModal">Nhận báo giá</button>
+                        </div>
+                    </article>
+                </div>
+                <div class="col-md-3">
+                    <article class="card h-100 moto-card">
+                        <img src="images (8).jpg" class="card-img-top" alt="Dirt Bike Blue">
+                        <div class="card-body d-flex flex-column">
+                            <h4 class="h6 fw-bold">Adventure Dirt 2026</h4>
+                            <p class="small text-secondary mb-2">Sẵn xe giao ngay tại showroom.</p>
+                            <button class="btn btn-outline-danger btn-sm mt-auto" data-bs-toggle="modal" data-bs-target="#testRideModal">Nhận báo giá</button>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+            <!-- Hàng 5: Dịch vụ & Hậu mãi Showroom -->
+            <h2 id="dich-vu" class="h5 section-title mb-3">Dịch Vụ Showroom & Hậu Mãi (Hàng 5)</h2>
+            <div class="row g-3 mb-5">
+                <div class="col-md-3">
+                    <article class="card h-100 moto-card">
+                        <img src="images (6).jpg" class="card-img-top" alt="Bảo dưỡng">
+                        <div class="card-body d-flex flex-column">
+                            <h4 class="h6 fw-bold">Bảo dưỡng định kỳ</h4>
+                            <p class="small text-secondary">Kiểm tra tổng quát 20 hạng mục bởi kỹ thuật viên chính hãng.</p>
+                            <a href="#" class="btn btn-outline-dark btn-sm mt-auto">Tìm hiểu thêm</a>
+                        </div>
+                    </article>
+                </div>
+                <div class="col-md-3">
+                    <article class="card h-100 moto-card">
+                        <img src="images (12).jpg" class="card-img-top" alt="Phụ tùng">
+                        <div class="card-body d-flex flex-column">
+                            <h4 class="h6 fw-bold">Phụ tùng & Đồ chơi xe</h4>
+                            <p class="small text-secondary">Cam kết hàng chính hãng 100%, bảo hành rõ ràng.</p>
+                            <a href="#" class="btn btn-outline-dark btn-sm mt-auto">Tìm hiểu thêm</a>
+                        </div>
+                    </article>
+                </div>
+                <div class="col-md-3">
+                    <article class="card h-100 moto-card">
+                        <img src="images (3).jpg" class="card-img-top" alt="Trả góp">
+                        <div class="card-body d-flex flex-column">
+                            <h4 class="h6 fw-bold">Hỗ trợ trả góp 0%</h4>
+                            <p class="small text-secondary">Thủ tục CCCD nhanh gọn, nhận xe trong ngày.</p>
+                            <a href="#" class="btn btn-outline-dark btn-sm mt-auto">Tìm hiểu thêm</a>
+                        </div>
+                    </article>
+                </div>
+                <div class="col-md-3">
+                    <article class="card h-100 moto-card">
+                        <img src="images (11).jpg" class="card-img-top" alt="Đăng ký biển số">
+                        <div class="card-body d-flex flex-column">
+                            <h4 class="h6 fw-bold">Hỗ trợ ra biển số</h4>
+                            <p class="small text-secondary">Dịch vụ đăng ký giấy tờ trọn gói, giao xe tận nhà.</p>
+                            <a href="#" class="btn btn-outline-dark btn-sm mt-auto">Tìm hiểu thêm</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+            <!-- 5. NỘI DUNG KHÁC: Lịch lái thử -->
+            <div id="lich-lai-thu" class="row g-4">
+                <div class="col-md-8">
+                    <h3 class="h6 fw-bold text-uppercase mb-3">Lịch sự kiện lái thử tại Showroom</h3>
+                    <table class="table table-bordered table-hover align-middle small mb-0">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Ngày</th>
+                                <th>Dòng xe trải nghiệm</th>
+                                <th>Địa điểm</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>03/01/2027</td>
+                                <td>Sportbike 155cc & Nakedbike GP</td>
+                                <td><span class="badge bg-danger">Showroom Q.12</span></td>
+                            </tr>
+                            <tr>
+                                <td>10/01/2027</td>
+                                <td>Maxi-Scooter 155cc & Touring ABS</td>
+                                <td><span class="badge bg-primary">Showroom Tân Bình</span></td>
+                            </tr>
+                            <tr>
+                                <td>17/01/2027</td>
+                                <td>Côn tay Underbone & Dirt Bike</td>
+                                <td><span class="badge bg-success">Sân vận động Q.7</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-4 rounded-3 h-100 d-flex flex-column justify-content-between bg-dark text-white">
+                        <div>
+                            <h3 class="h6 fw-bold text-uppercase">Đặt lịch lái thử miễn phí</h3>
+                            <p class="small opacity-75">Để lại thông tin để showroom giữ xe và tư vấn giá lăn bánh tốt nhất.</p>
+                        </div>
+                        <button class="btn btn-danger fw-semibold w-100" data-bs-toggle="modal" data-bs-target="#testRideModal">Đặt lịch ngay</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Modal -->
+        <div class="modal fade" id="testRideModal" tabindex="-1">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title fw-bold">ĐẶT LỊCH LÁI THỬ / BÁO GIÁ XE</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <input type="text" class="form-control mb-3" placeholder="Họ và tên">
+                        <input type="tel" class="form-control mb-3" placeholder="Số điện thoại">
+                        <select class="form-select mb-3">
+                            <option selected>Chọn dòng xe quan tâm...</option>
+                            <option>Sportbike 155cc</option>
+                            <option>Maxi-Scooter 155cc ABS</option>
+                            <option>Underbone 150cc Côn tay</option>
+                            <option>Nakedbike / Neo-Retro</option>
+                        </select>
+                        <input type="date" class="form-control">
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Gửi yêu cầu</button>
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="site-footer py-4 px-3 mt-3">
+            <ul class="nav justify-content-center border-bottom border-secondary pb-3 mb-3">
+                <li class="nav-item"><a href="#xe-the-thao" class="nav-link px-2">Xe thể thao</a></li>
+                <li class="nav-item"><a href="#xe-tay-ga" class="nav-link px-2">Xe tay ga</a></li>
+                <li class="nav-item"><a href="#dich-vu" class="nav-link px-2">Dịch vụ</a></li>
+                <li class="nav-item"><a href="#lich-lai-thu" class="nav-link px-2">Lịch lái thử</a></li>
+            </ul>
+            <p class="text-center small mb-0">© 2026 MotoZone Showroom — Đạt Văn Tây</p>
+        </footer>
+    </div>
+</body>
+</html>
